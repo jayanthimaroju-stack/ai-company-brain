@@ -367,3 +367,66 @@ body {
     }
 
 }
+/* =====================================
+   RESPONSIVE CHAT INPUT
+===================================== */
+
+.chat-input-container {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.chat-input-form {
+    min-width: 0;
+}
+
+.chat-textarea {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 768px) {
+
+    .chat-input-container {
+        padding: 10px 12px 12px !important;
+    }
+
+    .chat-input-form {
+        gap: 5px;
+        padding: 6px;
+        border-radius: 13px;
+    }
+
+    .chat-textarea {
+        font-size: 14px !important;
+        padding: 10px 3px !important;
+    }
+
+    .chat-disclaimer {
+        font-size: 10px !important;
+        line-height: 1.4;
+    }
+
+}
+
+@media screen and (max-width: 360px) {
+
+    .chat-input-container {
+        padding: 8px !important;
+    }
+
+    .chat-input-form {
+        gap: 3px;
+    }
+
+    .upload-button,
+    .send-button {
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 36px !important;
+    }
+
+    .chat-textarea {
+        font-size: 13px !important;
+    }
+
+}
