@@ -8,6 +8,8 @@ import ChatInput from "../components/ChatInput";
 
 import { askAI, uploadDocument } from "../services/api";
 
+import "./DashboardResponsive.css";
+
 function Dashboard() {
 
     const navigate = useNavigate();
@@ -16,9 +18,10 @@ function Dashboard() {
     const [question, setQuestion] = useState("");
     const [loading, setLoading] = useState(false);
     const [uploading, setUploading] = useState(false);
-
     const [conversations, setConversations] = useState([]);
 
+    // Mobile sidebar state
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     // =========================
     // NEW CHAT
@@ -28,9 +31,9 @@ function Dashboard() {
 
         setMessages([]);
         setQuestion("");
+        setSidebarOpen(false);
 
     };
-
 
     // =========================
     // ASK AI
@@ -45,8 +48,6 @@ function Dashboard() {
         }
 
         const currentQuestion = question.trim();
-
-        // Show user message
 
         setMessages((prev) => [
             ...prev,
@@ -63,8 +64,6 @@ function Dashboard() {
 
             const answer = await askAI(currentQuestion);
 
-            // Show AI answer
-
             setMessages((prev) => [
                 ...prev,
                 {
@@ -72,8 +71,6 @@ function Dashboard() {
                     text: answer
                 }
             ]);
-
-            // Add conversation
 
             setConversations((prev) => [
 
@@ -94,8 +91,7 @@ function Dashboard() {
                 ...prev,
                 {
                     type: "ai",
-                    text:
-                        "Sorry, I couldn't connect to the AI."
+                    text: "Sorry, I couldn't connect to the AI."
                 }
             ]);
 
@@ -106,7 +102,6 @@ function Dashboard() {
         }
 
     };
-
 
     // =========================
     // UPLOAD DOCUMENT
@@ -139,10 +134,9 @@ function Dashboard() {
 
         } catch (error) {
 
-             console.error("AI ERROR:", error);
+            console.error("AI ERROR:", error);
 
-             alert("AI ERROR: " + error.message);
-
+            alert("AI ERROR: " + error.message);
 
             setMessages((prev) => [
 
@@ -164,7 +158,6 @@ function Dashboard() {
 
     };
 
-
     // =========================
     // LOGOUT
     // =========================
@@ -177,12 +170,13 @@ function Dashboard() {
 
     };
 
-
     // =========================
     // DOCUMENTS
     // =========================
 
     const handleDocuments = () => {
+
+        setSidebarOpen(false);
 
         alert(
             "You can upload documents using the 📎 button below."
@@ -190,15 +184,17 @@ function Dashboard() {
 
     };
 
-
     // =========================
     // HISTORY
     // =========================
 
     const handleHistory = () => {
-        navigate("/chat-history");
-    };
 
+        setSidebarOpen(false);
+
+        navigate("/chat-history");
+
+    };
 
     // =========================
     // SELECT CONVERSATION
@@ -213,6 +209,13 @@ function Dashboard() {
 
     };
 
+    // =========================
+    // CLOSE SIDEBAR
+    // =========================
+
+    const closeSidebar = () => {
+        setSidebarOpen(false);
+    };
 
     // =========================
     // UI
@@ -220,39 +223,67 @@ function Dashboard() {
 
     return (
 
-        <div style={styles.app}>
+        <div className="dashboard-app" style={styles.app}>
 
-            {/* ================= SIDEBAR ================= */}
+            {/* MOBILE SIDEBAR OVERLAY */}
 
-            <Sidebar
+            {sidebarOpen && (
 
-                onNewChat={handleNewChat}
+                <div
+                    className="sidebar-overlay"
+                    onClick={closeSidebar}
+                    aria-hidden="true"
+                />
 
-                onUpload={handleDocuments}
+            )}
 
-                onHistory={handleHistory}
+            {/* SIDEBAR */}
 
-                onLogout={handleLogout}
+            <div
+                className={`sidebar-wrapper ${
+                    sidebarOpen ? "sidebar-open" : ""
+                }`}
+            >
 
-            />
+                <Sidebar
 
+                    onNewChat={handleNewChat}
 
-            {/* ================= MAIN ================= */}
+                    onUpload={handleDocuments}
 
-            <main style={styles.main}>
+                    onHistory={handleHistory}
+
+                    onLogout={handleLogout}
+
+                    onClose={closeSidebar}
+
+                />
+
+            </div>
+
+            {/* MAIN CONTENT */}
+
+            <main
+                className="dashboard-main"
+                style={styles.main}
+            >
 
                 {/* HEADER */}
 
-                <ChatHeader />
-
+                <ChatHeader
+                    onMenuClick={() => setSidebarOpen(true)}
+                />
 
                 {/* CHAT AREA */}
 
-                <section style={styles.chatArea}>
+                <section
+                    className="chat-area"
+                    style={styles.chatArea}
+                >
 
                     {messages.length === 0 ? (
 
-                        /* ================= WELCOME ================= */
+                        /* WELCOME */
 
                         <div style={styles.welcome}>
 
@@ -268,7 +299,6 @@ function Dashboard() {
                                 Ask questions about your company,
                                 employees, policies and documents.
                             </p>
-
 
                             {/* SUGGESTIONS */}
 
@@ -303,7 +333,6 @@ function Dashboard() {
                                     </div>
 
                                 </button>
-
 
                                 <button
 
@@ -341,7 +370,7 @@ function Dashboard() {
 
                     ) : (
 
-                        /* ================= MESSAGES ================= */
+                        /* MESSAGES */
 
                         <div style={styles.messages}>
 
@@ -361,7 +390,6 @@ function Dashboard() {
                                 )
                             )}
 
-
                             {/* AI THINKING */}
 
                             {loading && (
@@ -379,7 +407,6 @@ function Dashboard() {
                                 </div>
 
                             )}
-
 
                             {/* DOCUMENT UPLOADING */}
 
@@ -399,8 +426,7 @@ function Dashboard() {
 
                 </section>
 
-
-                {/* ================= CHAT INPUT ================= */}
+                {/* CHAT INPUT */}
 
                 <ChatInput
 
@@ -426,7 +452,6 @@ function Dashboard() {
 
 }
 
-
 // =====================================================
 // STYLES
 // =====================================================
@@ -438,10 +463,8 @@ const styles = {
         display: "flex",
         background: "#f8fafc",
         overflow: "hidden",
-        fontFamily:
-            "Arial, Helvetica, sans-serif"
+        fontFamily: "Arial, Helvetica, sans-serif"
     },
-
 
     main: {
         flex: 1,
@@ -450,17 +473,16 @@ const styles = {
         flexDirection: "column"
     },
 
-
     chatArea: {
         flex: 1,
+        minHeight: 0,
         overflowY: "auto",
         padding: "30px"
     },
 
-
     welcome: {
         maxWidth: "850px",
-        height: "100%",
+        minHeight: "100%",
         margin: "0 auto",
 
         display: "flex",
@@ -472,11 +494,9 @@ const styles = {
         textAlign: "center"
     },
 
-
     welcomeIcon: {
         width: "70px",
         height: "70px",
-
         borderRadius: "20px",
 
         background:
@@ -489,150 +509,97 @@ const styles = {
         justifyContent: "center",
 
         fontSize: "34px",
-
         marginBottom: "20px",
 
         boxShadow:
             "0 10px 30px rgba(37,99,235,0.25)"
     },
 
-
     welcomeTitle: {
         margin: 0,
-
         color: "#111827",
-
         fontSize: "31px",
-
         fontWeight: "700"
     },
 
-
     welcomeText: {
         color: "#64748b",
-
         maxWidth: "550px",
-
         lineHeight: "1.6",
-
         fontSize: "15px",
-
         marginTop: "10px"
     },
 
-
     cards: {
         display: "flex",
-
         gap: "12px",
-
         marginTop: "25px",
-
         flexWrap: "wrap",
-
         justifyContent: "center"
     },
 
-
     card: {
         display: "flex",
-
         alignItems: "flex-start",
-
         gap: "12px",
-
         textAlign: "left",
-
         width: "270px",
-
         padding: "16px",
-
         background: "white",
-
-        border:
-            "1px solid #e2e8f0",
-
+        border: "1px solid #e2e8f0",
         borderRadius: "12px",
-
         cursor: "pointer",
-
         color: "#334155",
-
         fontSize: "13px"
     },
-
 
     cardEmoji: {
         fontSize: "22px"
     },
 
-
     cardDescription: {
         margin: "5px 0 0",
-
         color: "#94a3b8",
-
         fontSize: "12px"
     },
 
-
     messages: {
         maxWidth: "850px",
-
+        width: "100%",
         margin: "0 auto",
-
-        paddingBottom: "20px"
+        paddingBottom: "20px",
+        boxSizing: "border-box"
     },
-
 
     loading: {
         display: "flex",
-
         alignItems: "center",
-
         gap: "10px",
-
         color: "#64748b",
-
         fontSize: "13px",
-
         marginBottom: "20px"
     },
-
 
     loadingIcon: {
         width: "34px",
         height: "34px",
-
         borderRadius: "10px",
-
         background: "#111827",
-
         color: "white",
-
         display: "flex",
-
         alignItems: "center",
-
         justifyContent: "center"
     },
 
-
     uploading: {
         padding: "12px 15px",
-
         background: "#eff6ff",
-
         color: "#2563eb",
-
         borderRadius: "10px",
-
         marginBottom: "15px",
-
         fontSize: "13px"
     }
 
 };
-
 
 export default Dashboard;
