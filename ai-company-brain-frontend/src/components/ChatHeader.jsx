@@ -1,32 +1,41 @@
 function ChatHeader({ onMenuClick }) {
     return (
-        <header style={styles.header} className="chat-header">
+        <header className="chat-header" style={styles.header}>
 
             <div className="header-left">
 
+                {/* Mobile Menu Button */}
                 <button
                     className="mobile-menu"
                     onClick={onMenuClick}
+                    aria-label="Open sidebar"
                 >
                     ☰
                 </button>
 
                 <div>
-                    <h2 style={styles.title}>
-                        AI Company Brain
-                    </h2>
+                    <h2 style={styles.title}>AI Company Brain</h2>
 
                     <div style={styles.status}>
-                        <span style={styles.dot}></span>
+                        <span style={styles.statusDot}></span>
                         AI Assistant
                     </div>
                 </div>
 
             </div>
 
-            <div style={styles.right}>
-                <span style={styles.badge}>RAG Enabled</span>
-                <span style={styles.icon}>⋮</span>
+            <div className="header-right" style={styles.right}>
+                <span style={styles.badge}>
+                    ✨ RAG Enabled
+                </span>
+
+                <button
+                    className="header-more"
+                    style={styles.more}
+                    aria-label="More options"
+                >
+                    ⋮
+                </button>
             </div>
 
         </header>
@@ -37,37 +46,60 @@ const styles = {
     header: {
         height: "68px",
         minHeight: "68px",
+        padding: "0 28px",
         background: "white",
-        borderBottom: "1px solid #e5e7eb",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        padding: "0 28px",
+        borderBottom: "1px solid #e5e7eb",
         boxSizing: "border-box"
     },
 
-    title: { margin: 0, fontSize: "17px", color: "#111827" },
+    title: {
+        fontSize: "18px",
+        fontWeight: "600",
+        margin: 0,
+        color: "#111827"
+    },
 
     status: {
-        marginTop: "4px", display: "flex",
-        alignItems: "center", gap: "6px",
-        color: "#64748b", fontSize: "11px"
+        display: "flex",
+        alignItems: "center",
+        gap: "6px",
+        fontSize: "12px",
+        color: "#6b7280",
+        marginTop: "4px"
     },
 
-    dot: {
-        width: "7px", height: "7px",
-        borderRadius: "50%", background: "#22c55e"
+    statusDot: {
+        width: "7px",
+        height: "7px",
+        borderRadius: "50%",
+        background: "#22c55e"
     },
 
-    right: { display: "flex", alignItems: "center", gap: "15px" },
+    right: {
+        display: "flex",
+        alignItems: "center",
+        gap: "16px"
+    },
 
     badge: {
-        background: "#eff6ff", color: "#2563eb",
-        padding: "6px 10px", borderRadius: "7px",
-        fontSize: "11px", fontWeight: "600"
+        background: "#eff6ff",
+        color: "#2563eb",
+        padding: "7px 12px",
+        borderRadius: "20px",
+        fontSize: "12px",
+        fontWeight: "500"
     },
 
-    icon: { fontSize: "22px", color: "#64748b", cursor: "pointer" }
+    more: {
+        border: "none",
+        background: "transparent",
+        fontSize: "22px",
+        cursor: "pointer",
+        color: "#6b7280"
+    }
 };
 
 export default ChatHeader;
