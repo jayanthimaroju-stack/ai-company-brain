@@ -1,9 +1,17 @@
-function Sidebar({ onNewChat, onUpload, onHistory, onLogout, onClose }) {
+function Sidebar({
+    onNewChat,
+    onUpload,
+    onHistory,
+    onLogout,
+    onClose
+}) {
     return (
         <aside className="app-sidebar" style={styles.sidebar}>
 
+            {/* Mobile Header */}
             <div className="sidebar-mobile-header">
-                <h2>AI Company Brain</h2>
+                <h2>Company Brain</h2>
+
                 <button
                     className="sidebar-close"
                     onClick={onClose}
@@ -13,34 +21,54 @@ function Sidebar({ onNewChat, onUpload, onHistory, onLogout, onClose }) {
                 </button>
             </div>
 
+            {/* Logo */}
             <div style={styles.logo}>
                 <span style={styles.logoIcon}>🧠</span>
                 <h2 style={styles.logoText}>Company Brain</h2>
             </div>
 
-            <button style={styles.newChat} onClick={onNewChat}>
+            {/* New Chat */}
+            <button
+                style={styles.newChat}
+                onClick={onNewChat}
+            >
                 + New Chat
             </button>
 
+            {/* Navigation */}
             <div style={styles.menu}>
-                <button style={styles.menuItem} onClick={onHistory}>
+
+                <button
+                    style={styles.menuItem}
+                    onClick={onHistory}
+                >
                     💬 Chat History
                 </button>
 
-                <button style={styles.menuItem} onClick={onUpload}>
+                <button
+                    style={styles.menuItem}
+                    onClick={onUpload}
+                >
                     📁 Documents
                 </button>
+
             </div>
 
+            {/* Bottom Section */}
             <div style={styles.bottom}>
+
                 <div style={styles.user}>
                     <div style={styles.avatar}>J</div>
                     <span>Jayanthi</span>
                 </div>
 
-                <button style={styles.logout} onClick={onLogout}>
+                <button
+                    style={styles.logout}
+                    onClick={onLogout}
+                >
                     ↪ Logout
                 </button>
+
             </div>
 
         </aside>
